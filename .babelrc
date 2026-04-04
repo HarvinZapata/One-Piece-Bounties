@@ -1,0 +1,7 @@
+//configuración de Babel para transpilar el código moderno de JavaScript y React, es decir indicamos que queremos usar los presets de env para que Babel sepa cómo transformar nuestro código.
+{
+    "presets": [
+        "@babel/preset-env"
+        // "@babel/preset-react"
+    ]
+}

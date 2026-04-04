@@ -1,0 +1,11 @@
+$principal-color: #f0e68c; // Un color arena para el barco
+
+body {
+  background-color: $principal-color;
+  h1 {
+    color: #b22222; // Rojo para el logo de One Piece
+  }
+  p{
+    color: blue; // Azul para el texto de la descripción
+  }
+}

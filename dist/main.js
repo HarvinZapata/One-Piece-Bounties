@@ -1,0 +1,1 @@
+console.log("Hello, Nakamas! Welcome to the world of JavaScript!");
