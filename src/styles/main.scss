@@ -1,11 +1,16 @@
-$principal-color: #f0e68c; // Un color arena para el barco
+@use './variables' as *;
 
 body {
-  background-color: $principal-color;
-  h1 {
-    color: #b22222; // Rojo para el logo de One Piece
-  }
-  p{
-    color: blue; // Azul para el texto de la descripción
-  }
+    background-color: $deep-blue;
+    font-family: $main-font;
+    color: white;
+    margin: 0;
+    padding: 20px;
+}
+
+.characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
 }

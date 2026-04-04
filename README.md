@@ -52,6 +52,8 @@ Paso a paso en la construcción del proyecto
     Nota 2: Configuración en el archivo webpack.config.js
     Nota 3: Se implementó sass-loader para permitir el uso de variables, mixins y anidamiento. Es fundamental mantener el orden de los loaders: SASS -> CSS -> Extract, para asegurar que la compilación ocurra en la secuencia lógica correcta.
 
+14. Configuración de assets modules y alias en webpack.config.js
+
 ## Definición de conceptos
 
 Buldle: Es el paquete final, toma todos los archivos sueltos, como js, SASS, imagenes, React, etc, y los comprime en un solo archivo o unos pocos que el navegador pueda leer rápido. Ejemplo: Es como pasar de tener 20 carpetas de documentos a tener un solo pdf listo para enviar.
@@ -66,6 +68,10 @@ css-loader: Traduce archivos CSS para que webpack los pueda leer y procesar
 
 mini-css-extract-plugin: Extractor, una vez que el código está traducido, lo extrae y lo mete en un rachivo .css, en la carpeta /dist
 
+Asset Modules: Funcionalidad nativa de Webpack 5 para gestionar archivos estáticos (imágenes, fuentes, etc.) sin loaders externos.
+
+Alias: Atajos de ruta que mejoran la legibilidad del código y facilitan el mantenimiento cuando la estructura de carpetas crece.
+
 ## Plugins
 
 html-webpack-plugin: Plugin que se encargará de generar un archivo HTML automáticamente en la carpeta dist tomando como modelo el index.html de la cartea scr.
@@ -75,3 +81,30 @@ babel: hace que el código JavaScript sea compatible con todos los navegadores, 
 ## Practica recomendada
 
 watchFiles: Se utiliza para forzar al Dev Server a vigilar archivos estáticos (como el index.html en /public) que no forman parte directa del bundle de JavaScript. Esto garantiza una experiencia de "Live Reload" completa sin sacrificar rendimiento, siempre y cuando se limiten las rutas vigiladas. (Revisar en webpack.config.js en la configuración de devServer)
+
+Finalización de configuración de Webpack
+
+## data.js
+
+Data Driven UI (Interfaz basada en datos): Técnica que consiste en separar la información (Data) de la estructura (HTML). Permite que la aplicación sea dinámica; si los datos cambian o se expanden, la interfaz se actualiza automáticamente sin necesidad de reescribir el HTML.
+
+### Importación de imagenes
+
+Importación de Imágenes: Al importar las imágenes arriba (import luffyImg from...), Webpack las procesa a través de tus Asset Modules. Si mañana decides cambiar la carpeta de imágenes, Webpack se encarga de actualizar las rutas automáticamente.
+
+Escalabilidad: Si en el futuro quieres agregar a toda la tripulación, solo tienes que añadir más objetos al arreglo. No tienes que tocar el código que dibuja las cartas en la pantalla.
+
+Export/Import: Gracias a Babel, puedes usar el sistema moderno de módulos (export default). Esto hace que tu código sea modular y limpio.
+
+## Configuración para consumir API
+
+1. Consumo de API en utils/getData.js allí está el código explicado
+
+### Funciones nuevas aprendidas en la construcción del proyecto.
+
+.map(): Concepto: Imagina que tienes una lista de 100 carpetas de clientes, pero solo necesitas saber el nombre y el saldo de cada uno. En lugar de revisar una por una y escribirlo a mano, .map() toma la lista original, le aplica una "regla" a cada elemento y te devuelve una nueva lista con el formato exacto que pediste.
+código en src/index.js de cómo funciona .map()
+
+Inmutabilidad con .map(): Este método no modifica el arreglo original que viene de la API, sino que crea uno nuevo. Esto es una buena práctica en JavaScript porque evita errores accidentales en los datos fuente.
+
+Encadenamiento (Chaining): Podemos usar .map() para dar formato y luego .filter() para seleccionar, manteniendo el código limpio y legible.

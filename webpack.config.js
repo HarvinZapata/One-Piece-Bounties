@@ -1,7 +1,7 @@
+const path = require('path'); //Esta primera linea prepatara la herramienta para que pueda usarla en la configuración de Webpack especificamente en el output
 //El qué: path es un módulo de Node.js experto en direcciones de archivos y rutas. Sabe como llegar a cualquier carpera del proyecto sin importar el sistema operativo, lo que lo hace muy útil para configurar Webpack.
 //El cómo: require('path') es la forma de llamar al módulo path en Node.js.
 //El ¿Proque?: La importancia de la compatibilidad, las direcciones absolutas en diferentes sistemas operativos pueden variar.
-const path = require('path'); //Esta primera linea prepatara la herramienta para que pueda usarla en la configuración de Webpack especificamente en el output
 
 
 //Plugin de Webpack que se encargará de generar un archivo HTML automáticamente con el script de nuestro proyecto incluido. Esto es útil para no tener que crear manualmente un archivo HTML cada vez que hacemos cambios en nuestro proyecto.
@@ -21,6 +21,10 @@ module.exports = {
     },
     resolve: {
     extensions: ['.js'], // Esto le dice a Webpack que al importar archivos, si no se especifica la extensión, asuma que es un archivo JavaScript. Por ejemplo, si importamos './app', Webpack buscará './app.js'.
+    alias: {
+        '@styles': path.resolve(__dirname, 'src/styles/'),
+        '@assets': path.resolve(__dirname, 'src/assets/'),
+    }
     },
     module: {
         rules: [
@@ -43,7 +47,22 @@ module.exports = {
                 'css-loader',
                 'sass-loader'
             ]
+        },
+        { //regla para imagenes
+            test: /\.(png|jpe?g|gif|svg)$/i,
+            type: 'asset/resource', // Esto le dice a Webpack que trate estos archivos como recursos y los copie a la carpeta de salida (dist) y actualice las referencias en el código para apuntar a la ubicación correcta de las imágenes en el bundle final.
+            generator: { // Aquí le decimos a Webpack cómo nombrar y dónde guardar las imágenes en el bundle final.
+                filename: 'assets/images/[name][ext]', // Esto le dice a Webpack que guarde las imágenes en la carpeta assets/images dentro de la carpeta de salida (dist) y mantenga el mismo nombre y extensión de los archivos originales. Por ejemplo, si tienes una imagen llamada logo.png, se guardará como dist/assets/images/logo.png en el bundle final.
+            }
+        },
+        {//regla para fuentes
+            test: /\.(woff(2)?|eot|ttf|otf)$/,
+            type: 'asset/resource',
+            generator: {
+                filename: 'assets/fonts/[name][ext]',
+            }
         }
+
     ]
     },
     plugins: [
