@@ -1,0 +1,40 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.character-card {
+    @include parchment-style; // Aplica el estilo de papel viejo definido en el mixin, parchment-style usa las variables $wanted-paper y $gold-dark para el fondo y el borde respectivamente
+    transition: transform 0.3s ease;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    &:hover {
+        transform: translateY(-10px) rotate(1deg);
+    }
+
+    &__image {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border: 4px solid #3d2b1f;
+        filter: sepia(0.3) contrast(1.1);
+    }
+
+    &__name {
+        font-family: $font-wanted;
+        color: $dark-text;
+        font-size: 1.8rem;
+        margin: 15px 0;
+        border-bottom: 2px solid $dark-text;
+    }
+}
+
+.character-card--luffy {
+    grid-column: span 1;
+}
+
+#luffy {
+    display: flex;
+    justify-content: center;
+}

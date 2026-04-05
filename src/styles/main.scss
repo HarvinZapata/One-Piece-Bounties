@@ -1,9 +1,19 @@
+// 1. Configuraciones Globales
+@use './fonts';
 @use './variables' as *;
+@use './mixins' as *;
+@use './base';
+
+// 2. Componentes
+@use './header';
+@use './hero';
+@use './card';
+// @use './search'; // Si creaste el archivo de búsqueda antes
 
 body {
     background-color: $deep-blue;
-    font-family: $main-font;
-    color: white;
+    font-family: $font-logo;
+    color: $dark-text;
     margin: 0;
     padding: 20px;
 }

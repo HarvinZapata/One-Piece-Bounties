@@ -1,0 +1,15 @@
+// src/styles/_fonts.scss
+
+@font-face {
+    font-family: 'CinzelCustom';
+    src: url('../assets/fonts/Cinzel-VariableFont_wght.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'ArvoCustom';
+    src: url('../assets/fonts/Arvo-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}

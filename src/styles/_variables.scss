@@ -1,9 +1,19 @@
-// Colores One Piece
-$gold: #FFD700; // Para los detalles dorados del barco y tesoros
-$deep-blue: #1A237E; // Para el mar y el cielo
-$wanted-paper: #F5DEB3; // Color papel viejo
-$dark-text: #2C3E50; // Para los textos y detalles oscuros
-$danger-red: #C0392B; // Para los detalles de peligro o acción
+// Colores
+$gold: #FFD700;
+$gold-dark: #B8860B;
+$deep-blue: #0A1128;
+$wanted-paper: #F5DEB3;
+$dark-text: #2B2118;
+$white: #FFFFFF;
+$danger: #8B0000;
 
-// Fuentes
-$main-font: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+// Tipografías
+$font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$font-wanted: 'Courier New', Courier, monospace;
+
+//tipografías configuradas en __fonts.scss y con webpack.config.js
+$font-logo: 'CinzelCustom', serif;
+$font-wanted: 'ArvoCustom', serif;
+
+// Layout
+$container-width: 1200px;

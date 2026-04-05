@@ -3,12 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One Piece Bounty</title>
+    <title>One Piece Bounties</title>
 </head>
 <body>
-    <header>
-        <h1>One Piece Bounty</h1>
+    <header class="header">
+        <nav class="nav container">
+            <div class="nav__logo">
+                <a href="/">One Piece Bounties</a>
+            </div>
+            <div class="search">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Buscar pirata o tripulación..."
+                    aria-label="Buscar personajes de One Piece"/> <!--El aria-label sirve para mejorar la accesibilidad, proporcionando una descripción clara del propósito del campo de búsqueda para los usuarios de lectores de pantalla.-->
+            </div>
+
+            <ul class="nav__list">
+                <li class="nav__item"><a href="#">Straw Hats</a></li> <!--Sombreros de paja-->
+                <li class="nav__item"><a href="#">Shichibukai</a></li> <!--Guerreros del mar-->
+                <li class="nav__item"><a href="#">Yonko</a></li> <!--Cuatro emperadores-->
+                <li class="nav__item"><a href="#">Marines</a></li>
+            </ul>
+        </nav>
     </header>
-    <main id="characters-container" class="characters-grid"></main>
+
+    <section class="hero">
+        <div class="hero__content container">
+            <h2 class="hero__title"> Luffy Modo Gear 5</h2>
+            <div id="luffy" class="characters-grid character-card--luffy">
+
+            </div>
+        </div>
+    </section>
+
+    <main id="characters-container" class="characters-grid">
+    </main>
 </body>
 </html>

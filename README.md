@@ -108,3 +108,5 @@ código en src/index.js de cómo funciona .map()
 Inmutabilidad con .map(): Este método no modifica el arreglo original que viene de la API, sino que crea uno nuevo. Esto es una buena práctica en JavaScript porque evita errores accidentales en los datos fuente.
 
 Encadenamiento (Chaining): Podemos usar .map() para dar formato y luego .filter() para seleccionar, manteniendo el código limpio y legible.
+
+Gestión de Assets Locales: Se eliminó la dependencia de CDNs externos para la tipografía. Ahora las fuentes se procesan mediante Webpack Asset Modules, garantizando que los archivos de fuente se incluyan en el bundle final (dist/assets/fonts) y se carguen mediante reglas @font-face en SASS.

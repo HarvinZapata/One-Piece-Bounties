@@ -1,0 +1,29 @@
+@use './variables' as *; // Importa las variables desde el archivo __variables.scss, as * para acceder a ellas directamente sin prefijo
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; // Asegura que el padding y el border se incluyan en el tamaño total de los elementos
+}
+
+body {
+    background-color: $deep-blue;
+    font-family: $font-main;
+    color: $white;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: $container-width; // Usa la variable para el ancho máximo del contenedor
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}

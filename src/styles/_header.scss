@@ -1,0 +1,39 @@
+
+@use './variables' as *;
+@use './mixins' as *;
+
+.header {
+    background-color: rgba($deep-blue, 0.95);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100; // Asegura que el header esté por encima de otros elementos
+    border-bottom: 2px solid $gold;
+    margin-bottom: 50px;
+
+    .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap; // Permite que los elementos se ajusten en pantallas pequeñas
+
+        &__logo { // Estilo para el logo o título del sitio el & hace referencia al elemento padre, en este caso .nav
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: $gold;
+            text-transform: uppercase;
+        }
+
+        &__list {
+            display: flex;
+            gap: 20px;
+            color: $wanted-paper;
+            @include tablet { display: none; } // Ocultamos en tablet para luego hacer un menú burguer
+        }
+
+        &__link {
+            transition: color 0.3s;
+            &:hover { color: $gold; }
+        }
+    }
+}
