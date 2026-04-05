@@ -1,0 +1,51 @@
+@use './variables' as *;
+@use './mixins' as *;
+
+.search {
+    flex: 1; // Para que ocupe el espacio disponible en el centro
+    display: flex;
+    justify-content: center;
+    padding: 0 20px;
+
+    &__container {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    &__input {
+        width: 100%;
+        padding: 10px 20px 10px 45px; // Espacio extra a la izquierda para un futuro icono
+        background-color: rgba(255, 255, 255, 0.05); // Fondo sutil
+        border: 1px solid rgba($gold-marine, 0.3);
+        border-radius: 25px; // Forma de píldora del mockup
+        color: $white;
+        font-family: $font-main;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+
+        &::placeholder {
+            color: rgba($white, 0.4);
+            font-style: italic;
+        }
+
+        // Efecto al hacer clic (Focus)
+        &:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: $gold-marine;
+            box-shadow: 0 0 10px rgba($gold-marine, 0.2);
+            width: 105%; // Un pequeño efecto de expansión
+        }
+    }
+
+    // El icono de lupa (usando un truco de CSS puro)
+    &__icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba($gold-marine, 0.5);
+        pointer-events: none; // Para que no estorbe al hacer clic
+    }
+}

@@ -54,6 +54,8 @@ Paso a paso en la construcción del proyecto
 
 14. Configuración de assets modules y alias en webpack.config.js
 
+15. Implementación de maquetación de HTML y SASS para darle estilos básicos.
+
 ## Definición de conceptos
 
 Buldle: Es el paquete final, toma todos los archivos sueltos, como js, SASS, imagenes, React, etc, y los comprime en un solo archivo o unos pocos que el navegador pueda leer rápido. Ejemplo: Es como pasar de tener 20 carpetas de documentos a tener un solo pdf listo para enviar.
@@ -100,7 +102,7 @@ Export/Import: Gracias a Babel, puedes usar el sistema moderno de módulos (expo
 
 1. Consumo de API en utils/getData.js allí está el código explicado
 
-### Funciones nuevas aprendidas en la construcción del proyecto.
+### Funciones nuevas aprendidas en la construcción del proyecto
 
 .map(): Concepto: Imagina que tienes una lista de 100 carpetas de clientes, pero solo necesitas saber el nombre y el saldo de cada uno. En lugar de revisar una por una y escribirlo a mano, .map() toma la lista original, le aplica una "regla" a cada elemento y te devuelve una nueva lista con el formato exacto que pediste.
 código en src/index.js de cómo funciona .map()
